@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameVault_PC — Steam PC Game Accounts | $2.99 Flat • 0% Commission</title>
+  <title>GameVault_PCc — Steam PC Game Accounts | $2.99 Flat • 0% Commission</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Subtle Game3RB-inspired dark grid texture */
+    /* Game3RB-inspired dark grid texture */
     .bg-grid-pattern {
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
@@ -172,14 +172,15 @@
         <span class="hidden md:inline text-amber-300 font-medium">2-Day Hold &amp; Testing Window Protected</span>
       </div>
       <div class="flex items-center gap-3 text-slate-400">
-        <span>Binance • Trust Wallet • Polygon/EVM</span>
+        <span id="storageModePill" class="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Local Sync Ready</span>
+        <span class="hidden sm:inline">Binance • Trust Wallet • Polygon/EVM</span>
       </div>
     </div>
   </div>
 
   <!-- STICKY HEADER -->
   <header class="sticky top-0 z-40 bg-[#080a0f]/92 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
 
       <!-- Brand Identity + Authentic Steam Logo -->
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
@@ -188,36 +189,65 @@
         </div>
         <div class="flex flex-col leading-none">
           <div class="flex items-center gap-1.5">
-            <span class="font-display font-bold text-xl sm:text-2xl tracking-wide text-white">GameVault<span class="text-emerald-400">_PC</span></span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-semibold text-slate-300">
+            <span class="font-display font-bold text-lg sm:text-2xl tracking-wide text-white">GameVault<span class="text-emerald-400">_PCc</span></span>
+            <span class="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-semibold text-slate-300">
               <svg class="w-3 h-3 text-sky-400"><use href="#steam-logo"/></svg>
               STEAM
             </span>
           </div>
-          <span class="text-[10px] text-slate-400 tracking-wider uppercase">Verified PC Accounts • $2.99 Flat</span>
+          <span class="text-[10px] text-slate-400 tracking-wider uppercase hidden sm:block">Verified PC Accounts • $2.99 Flat</span>
         </div>
       </a>
 
       <!-- Strict Focused Navigation: ONLY "Game Accounts" and "A To Z Games" -->
-      <nav aria-label="Primary Navigation" class="flex items-center gap-1.5 sm:gap-2 bg-black/60 p-1 rounded-xl border border-white/10">
-        <button id="navGameAccounts" onclick="switchCatalogView('accounts')" class="gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer">
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 bg-black/60 p-1 rounded-xl border border-white/10">
+        <button id="navGameAccounts" onclick="switchCatalogView('accounts')" class="gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer whitespace-nowrap">
           Game Accounts
         </button>
-        <button id="navAZGames" onclick="switchCatalogView('az')" class="gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer">
+        <button id="navAZGames" onclick="switchCatalogView('az')" class="gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap">
           A To Z Games
         </button>
       </nav>
 
-      <!-- Right Controls: Sound Toggle, Notification Bell, Eldorado Black Messages, + Listing Creator -->
-      <div class="flex items-center gap-2">
-        <!-- Create Listing Button -->
-        <button onclick="openCreatorModal()" class="gv-sheen hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold text-xs shadow-lg shadow-emerald-500/20 hover:brightness-110 transition cursor-pointer">
+      <!-- Right Controls: Admin-Only Create Listing, Google Sign-In, Sound, Notification Bell, Black Messages -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+
+        <!-- STRICT ADMIN-ONLY Button (Hidden by default from everyone except ADMIN_EMAIL) -->
+        <button id="adminCreateBtn" onclick="openCreatorModal()" class="gv-sheen hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold text-xs shadow-lg shadow-emerald-500/20 hover:brightness-110 transition cursor-pointer shrink-0">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-          Sell / Create Listing
+          <span class="hidden sm:inline">+ Sell / Create Listing</span>
+          <span class="sm:hidden">+ Sell</span>
         </button>
 
+        <!-- Firebase Google Sign-In / User Pill -->
+        <div id="authControlWrap" class="flex items-center">
+          <button id="googleSignInBtn" onclick="handleGoogleSignIn()" class="gv-sheen inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/50 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.6 0 9.4-3.9 9.4-9.5 0-.6-.1-1.1-.2-1.6H12z"/>
+              <path fill="#34A853" d="M3.3 7.5l3.2 2.3C7.4 7.6 9.5 6 12 6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 8.2 2.2 4.9 4.4 3.3 7.5z"/>
+              <path fill="#FBBC05" d="M12 21.8c2.6 0 4.8-.9 6.4-2.4l-3-2.5c-.8.6-1.9 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.4c1.6 3.3 4.9 5.6 8.8 5.6z"/>
+              <path fill="#4285F4" d="M21.4 12.3c0-.7-.1-1.3-.2-2H12v3.9h5.5c-.3 1.3-1 2.4-2.1 3.1l3 2.5c1.8-1.7 3-4.2 3-7.5z"/>
+            </svg>
+            <span class="hidden md:inline">Sign in with Google</span>
+            <span class="md:hidden">Sign in</span>
+          </button>
+
+          <!-- Signed-in User Badge (Hidden until signed in) -->
+          <div id="signedInUserPill" class="hidden items-center gap-1.5 pl-1.5 pr-2 h-9 rounded-lg bg-black/75 border border-white/15 text-xs">
+            <img id="userAvatarImg" src="" alt="" class="w-6 h-6 rounded-full object-cover border border-white/20 hidden" />
+            <div id="userInitialBadge" class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-[10px] flex items-center justify-center">U</div>
+            <div class="hidden lg:flex flex-col leading-none">
+              <span id="userDisplayName" class="text-[11px] font-semibold text-white max-w-[95px] truncate">User</span>
+              <span id="userRoleTag" class="text-[9px] font-bold text-slate-400">BUYER</span>
+            </div>
+            <button onclick="handleGoogleSignOut()" title="Sign out" class="ml-1 px-1.5 py-0.5 rounded bg-white/5 hover:bg-rose-500/20 text-[10px] text-slate-300 hover:text-rose-300 cursor-pointer">
+              Out
+            </button>
+          </div>
+        </div>
+
         <!-- Sound Mute / Unmute -->
-        <button id="soundToggleBtn" onclick="toggleSound()" title="Mute / Unmute Alert Sounds" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-emerald-400/50 flex items-center justify-center text-slate-300 hover:text-emerald-300 transition cursor-pointer">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Mute / Unmute Alert Sounds" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-emerald-400/50 flex items-center justify-center text-slate-300 hover:text-emerald-300 transition cursor-pointer shrink-0">
           <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
           </svg>
@@ -227,7 +257,7 @@
         </button>
 
         <!-- Notification Bell -->
-        <div class="relative">
+        <div class="relative shrink-0">
           <button id="notifBellBtn" onclick="toggleNotifications()" title="Order & Message Notifications" class="gv-sheen relative w-9 h-9 rounded-lg bg-black/70 border border-white/12 hover:border-amber-400/50 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
@@ -242,9 +272,7 @@
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-white">Alerts &amp; Order Updates</span>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="markAllNotificationsRead()" class="text-[11px] text-emerald-400 hover:underline cursor-pointer">Mark all read</button>
-              </div>
+              <button onclick="markAllNotificationsRead()" class="text-[11px] text-emerald-400 hover:underline cursor-pointer">Mark all read</button>
             </div>
             <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-white/5"></div>
             <div class="p-2.5 bg-[#090b0f] border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
@@ -258,7 +286,7 @@
         </div>
 
         <!-- Eldorado-Style Black Messages Button -->
-        <button onclick="toggleChatDrawer(true)" class="gv-sheen relative inline-flex items-center gap-2 px-3 h-9 rounded-lg bg-[#050608] border border-white/15 hover:border-emerald-400/60 text-white text-xs font-semibold transition cursor-pointer">
+        <button onclick="toggleChatDrawer(true)" class="gv-sheen relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg bg-[#050608] border border-white/15 hover:border-emerald-400/60 text-white text-xs font-semibold transition cursor-pointer shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span class="hidden sm:inline">Messages</span>
           <span id="msgUnreadBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold flex items-center justify-center">1</span>
@@ -287,7 +315,7 @@
           </div>
           <div class="flex items-center gap-1.5 bg-black/75 border border-emerald-400/40 px-2.5 py-1 rounded-md backdrop-blur">
             <svg class="w-3.5 h-3.5 text-sky-400"><use href="#steam-logo"/></svg>
-            <span class="text-[11px] font-bold text-emerald-300">GameVault_PC Verified</span>
+            <span class="text-[11px] font-bold text-emerald-300">GameVault_PCc Verified</span>
           </div>
         </div>
 
@@ -311,9 +339,6 @@
             <button id="heroInspectBtn" onclick="openDetailById('elden-ring')" class="gv-sheen px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition cursor-pointer">
               Screenshots &amp; Specs
             </button>
-            <button onclick="openCreatorModal()" class="gv-sheen md:hidden px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold text-sm transition cursor-pointer">
-              + Create Listing
-            </button>
           </div>
         </div>
       </div>
@@ -327,7 +352,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               </div>
               <div>
-                <h2 class="text-sm font-bold text-white">GameVault_PC Buyer Shield</h2>
+                <h2 class="text-sm font-bold text-white">GameVault_PCc Buyer Shield</h2>
                 <p class="text-[11px] text-emerald-400 font-semibold">4.98 ★ (3,420 Verified Orders)</p>
               </div>
             </div>
@@ -373,12 +398,12 @@
 
         <button onclick="toggleChatDrawer(true)" class="gv-sheen w-full py-2.5 rounded-xl bg-[#050608] hover:bg-black border border-white/15 hover:border-emerald-400/50 text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
           <svg class="w-4 h-4 text-sky-400"><use href="#steam-logo"/></svg>
-          <span>Message GameVault_PC Live</span>
+          <span>Message GameVault_PCc Live</span>
         </button>
       </aside>
     </section>
 
-    <!-- SEARCH + A-Z FILTER BAR (Seamless switching between Game Accounts & A To Z Games) -->
+    <!-- SEARCH + A-Z FILTER BAR -->
     <section id="catalogSection" class="space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0d1017] border border-white/10 rounded-2xl p-4">
         <div class="space-y-1">
@@ -426,7 +451,7 @@
       <!-- Empty State -->
       <div id="emptyCatalog" class="hidden text-center py-16 bg-[#0b0e14] border border-white/10 rounded-2xl">
         <p class="text-slate-300 font-semibold text-base">No games matched your A–Z or search filter.</p>
-        <p class="text-xs text-slate-500 mt-1">Try another letter or create a new listing with 3 images + clip.</p>
+        <p class="text-xs text-slate-500 mt-1">Try another letter or reset the filter.</p>
         <button onclick="resetAZFilter()" class="gv-sheen mt-4 px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs cursor-pointer">Reset A–Z Filter</button>
       </div>
     </section>
@@ -461,7 +486,7 @@
             "Grabbed Elden Ring for $2.99 flat with literally zero extra commission. Credentials hit Live Chat in under 2 minutes and ran smooth during the 2-day test window."
           </p>
           <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-            <span>✓ Verified GameVault_PC Order</span>
+            <span>✓ Verified GameVault_PCc Order</span>
           </div>
         </article>
 
@@ -477,7 +502,7 @@
             <span class="text-amber-400 text-xs">★★★★★</span>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            "My laptop struggled with Cyberpunk 2077 on day 1, messaged GameVault_PC in the black chat drawer and swapped to DOOM Eternal in 3 minutes under the 2-day hold rule. Top tier."
+            "My laptop struggled with Cyberpunk 2077 on day 1, messaged GameVault_PCc in the black chat drawer and swapped to DOOM Eternal in 3 minutes under the 2-day hold rule. Top tier."
           </p>
           <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
             <span>✓ Verified Swap via 2-Day Hold</span>
@@ -499,7 +524,7 @@
             "Love the hover highlight clips so you can immediately see gameplay before buying. Clean A–Z list, instant copy wallet, no hidden 1% fee tricks."
           </p>
           <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-            <span>✓ Verified GameVault_PC Order</span>
+            <span>✓ Verified GameVault_PCc Order</span>
           </div>
         </article>
       </div>
@@ -512,7 +537,7 @@
       <div class="space-y-1.5">
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
-          <span class="font-display text-xl font-bold text-white">GameVault<span class="text-emerald-400">_PC</span></span>
+          <span class="font-display text-xl font-bold text-white">GameVault<span class="text-emerald-400">_PCc</span></span>
           <span class="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">SELF-CONTAINED STOREFRONT</span>
         </div>
         <p class="text-xs text-slate-400 max-w-xl">
@@ -521,7 +546,6 @@
       </div>
       <div class="flex flex-wrap items-center gap-3 text-xs">
         <button onclick="openWalletGuideModal()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer">Crypto Payment Guide</button>
-        <button onclick="openCreatorModal()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300 cursor-pointer">+ Create Listing</button>
         <button onclick="toggleChatDrawer(true)" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 cursor-pointer">Live Chat Support</button>
       </div>
     </div>
@@ -534,7 +558,7 @@
       <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
     </span>
     <svg class="w-4 h-4 text-sky-400"><use href="#steam-logo"/></svg>
-    <span class="text-xs font-bold">Live Chat • GameVault_PC</span>
+    <span class="text-xs font-bold">Live Chat • GameVault_PCc</span>
   </button>
 
   <!-- ELDORADO-STYLE BLACK MESSAGES & LIVE CHAT DRAWER -->
@@ -548,7 +572,7 @@
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <span class="text-sm font-bold text-white">GameVault_PC</span>
+            <span class="text-sm font-bold text-white">GameVault_PCc</span>
             <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">
               <svg class="w-2.5 h-2.5 text-sky-400"><use href="#steam-logo"/></svg>
               VERIFIED SELLER
@@ -579,20 +603,20 @@
       <button onclick="sendQuickChatPrompt('Do you charge any 1% buyer commission?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">0% Commission?</button>
     </div>
 
-    <!-- Chat Input Bar (Sender toggle + input) -->
+    <!-- Chat Input Bar (Admin can toggle Seller reply mode when verified; buyers send as Buyer) -->
     <form onsubmit="handleChatSubmit(event)" class="p-3 bg-[#080a0e] border-t border-white/10 space-y-2">
       <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
         <span>Sending as:</span>
         <div class="flex items-center gap-1 bg-black p-0.5 rounded-lg border border-white/10">
           <button type="button" id="roleBuyerBtn" onclick="setChatSenderRole('buyer')" class="px-2 py-0.5 rounded bg-white/15 text-white font-semibold cursor-pointer">Buyer</button>
-          <button type="button" id="roleSellerBtn" onclick="setChatSenderRole('seller')" class="px-2 py-0.5 rounded text-slate-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer">
+          <button type="button" id="roleSellerBtn" onclick="setChatSenderRole('seller')" class="hidden px-2 py-0.5 rounded text-slate-400 hover:text-emerald-300 font-semibold items-center gap-1 cursor-pointer">
             <svg class="w-2.5 h-2.5 text-sky-400"><use href="#steam-logo"/></svg>
-            GameVault_PC
+            GameVault_PCc
           </button>
         </div>
       </div>
       <div class="flex gap-2">
-        <input id="chatInput" type="text" placeholder="Message GameVault_PC live..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white placeholder-slate-500" />
+        <input id="chatInput" type="text" placeholder="Message GameVault_PCc live..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white placeholder-slate-500" />
         <button type="submit" class="gv-sheen px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs cursor-pointer">Send</button>
       </div>
     </form>
@@ -647,7 +671,7 @@
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
           <div>
-            <h3 class="text-sm font-bold text-white">GameVault_PC Instant Crypto Checkout</h3>
+            <h3 class="text-sm font-bold text-white">GameVault_PCc Instant Crypto Checkout</h3>
             <p class="text-[11px] text-emerald-400">Fixed $2.99 • 0% Buyer Commission • 2-Day Hold Protected</p>
           </div>
         </div>
@@ -697,7 +721,7 @@
           </div>
           <div class="sm:col-span-8 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Official GameVault_PC Address</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Official GameVault_PCc Address</span>
               <span id="railBadge" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">Binance / Polygon / EVM</span>
             </div>
             <div class="p-2.5 rounded-lg bg-black border border-white/15 font-mono-code text-[11px] text-emerald-300 break-all select-all">
@@ -728,7 +752,7 @@
         <!-- Tx Hash / Buyer Handle & Confirm Order -->
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-300">2. Optional TX Hash or Telegram/Discord Handle (for instant delivery ticket)</label>
-          <input id="checkoutTxInput" type="text" placeholder="e.g. 0xabc123... or @YourTag (optional for demo)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+          <input id="checkoutTxInput" type="text" placeholder="e.g. 0xabc123... or @YourTag (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -743,15 +767,15 @@
     </div>
   </div>
 
-  <!-- LISTING CREATOR MODAL (Title, Description, 3 Images + Clip, Fixed $2.99) -->
+  <!-- STRICT ADMIN-ONLY LISTING CREATOR MODAL (Hidden by default from non-admins) -->
   <div id="creatorModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-white/15 overflow-hidden shadow-2xl my-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0b0e14] border border-emerald-400/35 overflow-hidden shadow-2xl my-auto">
       <div class="p-4 border-b border-white/10 bg-[#080a0f] flex items-center justify-between">
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-emerald-400"><use href="#steam-logo"/></svg>
           <div>
-            <h3 class="text-sm font-bold text-white">GameVault_PC Listing Creator</h3>
-            <p class="text-[11px] text-slate-400">3 Image Slots (1 Thumbnail + 2 Screenshots) + Optional Highlight Clip • Fixed $2.99</p>
+            <h3 class="text-sm font-bold text-white">GameVault_PCc Admin Listing Creator</h3>
+            <p class="text-[11px] text-emerald-300">Admin Verified • 3 Image Slots + Optional Highlight Clip • Fixed $2.99</p>
           </div>
         </div>
         <button onclick="closeModal('creatorModal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 cursor-pointer">✕</button>
@@ -763,7 +787,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2 space-y-1.5">
             <label class="block text-xs font-bold text-slate-300">Game Title *</label>
-            <input id="createTitle" required type="text" placeholder="e.g. Hades II, Monster Hunter Wilds, Hollow Knight..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
+            <input id="createTitle" required type="text" placeholder="e.g. Hades II, Hollow Knight, Manor Lords..." class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 focus:border-emerald-400/60 focus:outline-none text-xs text-white" />
             <p class="text-[10px] text-slate-500">Rockstar Games &amp; Ubisoft titles are strictly excluded.</p>
           </div>
           <div class="space-y-1.5">
@@ -845,21 +869,52 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[#050608] border border-emerald-400/50 text-xs font-bold text-white shadow-2xl flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastText"></span>
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[#050608] border border-emerald-400/50 text-xs font-bold text-white shadow-2xl flex items-center gap-2 max-w-[92vw]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="truncate"></span>
   </div>
 
-  <script>
+  <script type="module">
     // =========================================================================
-    // CONSTANTS & STATE (Zero external DB, self-contained with localStorage)
+    // FIREBASE v10+ MODULAR CDN CONFIG & STRICT ADMIN-ONLY POSTING
+    // =========================================================================
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL@gmail.com";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes('YOUR_FIREBASE') &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.includes('YOUR_PROJECT_ID')
+    );
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let firestoreActive = false;
+    let currentUser = null;
+
+    // =========================================================================
+    // STOREFRONT CONSTANTS & LOCAL STATE
     // =========================================================================
     const WALLET_ADDRESS = '0x594e3327717efECB8A96E747fC714bCAE4D71Dc5';
     const STORAGE_KEYS = {
-      listings: 'gv_pc_listings_v1',
-      messages: 'gv_pc_messages_v1',
-      notifications: 'gv_pc_notifs_v1',
-      muted: 'gv_pc_muted_v1'
+      listings: 'gv_pcc_listings_v1',
+      messages: 'gv_pcc_messages_v1',
+      notifications: 'gv_pcc_notifs_v1',
+      muted: 'gv_pcc_muted_v1'
     };
 
     // Blocked Rockstar Games & Ubisoft franchises/titles
@@ -1057,7 +1112,7 @@
       {
         id: 'm1',
         sender: 'seller',
-        text: 'Welcome to GameVault_PC! Every Steam PC account is $2.99 flat with 0% buyer commission and a 2-Day Hold & Testing Window. Ask us anytime!',
+        text: 'Welcome to GameVault_PCc! Every Steam PC account is $2.99 flat with 0% buyer commission and a 2-Day Hold & Testing Window. Ask us anytime!',
         time: 'Just now'
       }
     ];
@@ -1066,7 +1121,7 @@
       {
         id: 'n1',
         type: 'message',
-        title: 'New Message from GameVault_PC',
+        title: 'New Message from GameVault_PCc',
         body: 'Welcome! 2-Day Hold & Testing Window is active on all $2.99 PC games.',
         time: '2m ago',
         read: false
@@ -1110,6 +1165,182 @@
     }
 
     // =========================================================================
+    // ADMIN AUTH CHECK & FIREBASE INITIALIZATION + FIRESTORE SYNC FALLBACK
+    // =========================================================================
+    function isAdminUser() {
+      if (!currentUser || !currentUser.email) return false;
+      const target = (ADMIN_EMAIL || '').trim().toLowerCase();
+      if (!target || target === 'your_admin_email@gmail.com') return false;
+      return currentUser.email.trim().toLowerCase() === target;
+    }
+
+    function updateAuthUI() {
+      const signInBtn = document.getElementById('googleSignInBtn');
+      const userPill = document.getElementById('signedInUserPill');
+      const adminCreateBtn = document.getElementById('adminCreateBtn');
+      const roleSellerBtn = document.getElementById('roleSellerBtn');
+      const avatarImg = document.getElementById('userAvatarImg');
+      const initialBadge = document.getElementById('userInitialBadge');
+      const displayName = document.getElementById('userDisplayName');
+      const roleTag = document.getElementById('userRoleTag');
+
+      const admin = isAdminUser();
+
+      if (currentUser) {
+        signInBtn.classList.add('hidden');
+        userPill.classList.remove('hidden');
+        userPill.classList.add('inline-flex');
+
+        displayName.textContent = currentUser.displayName || currentUser.email || 'Google User';
+        if (currentUser.photoURL) {
+          avatarImg.src = currentUser.photoURL;
+          avatarImg.classList.remove('hidden');
+          initialBadge.classList.add('hidden');
+        } else {
+          avatarImg.classList.add('hidden');
+          initialBadge.classList.remove('hidden');
+          initialBadge.textContent = (currentUser.email || 'U').charAt(0).toUpperCase();
+        }
+
+        if (admin) {
+          roleTag.textContent = 'ADMIN';
+          roleTag.className = 'text-[9px] font-extrabold text-emerald-400';
+          adminCreateBtn.classList.remove('hidden');
+          adminCreateBtn.classList.add('inline-flex');
+          roleSellerBtn.classList.remove('hidden');
+          roleSellerBtn.classList.add('flex');
+        } else {
+          roleTag.textContent = 'BUYER';
+          roleTag.className = 'text-[9px] font-bold text-slate-400';
+          adminCreateBtn.classList.add('hidden');
+          adminCreateBtn.classList.remove('inline-flex');
+          roleSellerBtn.classList.add('hidden');
+          roleSellerBtn.classList.remove('flex');
+          setChatSenderRole('buyer');
+          closeModal('creatorModal');
+        }
+      } else {
+        signInBtn.classList.remove('hidden');
+        userPill.classList.add('hidden');
+        userPill.classList.remove('inline-flex');
+        adminCreateBtn.classList.add('hidden');
+        adminCreateBtn.classList.remove('inline-flex');
+        roleSellerBtn.classList.add('hidden');
+        roleSellerBtn.classList.remove('flex');
+        setChatSenderRole('buyer');
+        closeModal('creatorModal');
+      }
+
+      // Re-render catalog so admin delete buttons only appear for ADMIN_EMAIL
+      renderCatalog();
+    }
+
+    async function initFirebaseAndSync() {
+      const modePill = document.getElementById('storageModePill');
+      if (!isFirebaseConfigured) {
+        modePill.textContent = 'Local Storage Mode (Add firebaseConfig for Cloud Sync)';
+        updateAuthUI();
+        return;
+      }
+
+      try {
+        firebaseApp = initializeApp(firebaseConfig);
+        auth = getAuth(firebaseApp);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user || null;
+          updateAuthUI();
+          if (user) {
+            showToast(isAdminUser()
+              ? `Admin signed in: ${user.email}`
+              : `Signed in as ${user.email}`);
+          }
+        });
+
+        // Optional Firestore sync with automatic fallback to localStorage if Firestore isn't enabled
+        try {
+          db = getFirestore(firebaseApp);
+          const listingsCol = collection(db, 'listings');
+          const snap = await getDocs(listingsCol);
+
+          if (!snap.empty) {
+            const remoteGames = [];
+            snap.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.title && !isBannedTitle(data.title)) {
+                remoteGames.push({ id: docSnap.id, ...data });
+              }
+            });
+            if (remoteGames.length > 0) {
+              games = remoteGames.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              saveToStorage(STORAGE_KEYS.listings, games);
+              renderAZButtons();
+              renderCatalog();
+            }
+          }
+
+          onSnapshot(listingsCol, (snapshot) => {
+            if (!snapshot.empty) {
+              const live = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data();
+                if (d && d.title && !isBannedTitle(d.title)) {
+                  live.push({ id: docSnap.id, ...d });
+                }
+              });
+              if (live.length > 0) {
+                games = live.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                saveToStorage(STORAGE_KEYS.listings, games);
+                renderAZButtons();
+                renderCatalog();
+              }
+            }
+          }, (err) => {
+            console.warn('Firestore snapshot fallback to localStorage:', err?.message);
+            firestoreActive = false;
+            modePill.textContent = 'Auth Ready • Local Storage Fallback';
+          });
+
+          firestoreActive = true;
+          modePill.textContent = 'Firebase Auth + Firestore Synced';
+        } catch (fsErr) {
+          console.warn('Firestore disabled/unavailable, using localStorage fallback:', fsErr);
+          firestoreActive = false;
+          modePill.textContent = 'Firebase Auth • Local Storage Fallback';
+        }
+      } catch (err) {
+        console.warn('Firebase init fallback:', err);
+        modePill.textContent = 'Local Storage Mode';
+      }
+      updateAuthUI();
+    }
+
+    async function handleGoogleSignIn() {
+      if (!isFirebaseConfigured || !auth) {
+        showToast('Paste your Firebase config in <script> to enable Google Sign-In.');
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showToast('Google Sign-In failed: ' + (err?.message || 'Check Firebase Auth domain'));
+      }
+    }
+
+    async function handleGoogleSignOut() {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        currentUser = null;
+        updateAuthUI();
+        showToast('Signed out');
+      } catch (err) {
+        showToast('Sign out error: ' + (err?.message || 'Unknown error'));
+      }
+    }
+
+    // =========================================================================
     // WEB AUDIO API DISTINCT SOUND SYNTHESIZER (Zero external audio files)
     // =========================================================================
     let audioCtx = null;
@@ -1132,7 +1363,7 @@
       if (!ctx) return;
 
       const now = ctx.currentTime;
-      const notes = [659.25, 880.0]; // E5 -> A5 crisp chat ping
+      const notes = [659.25, 880.0];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1157,7 +1388,7 @@
       if (!ctx) return;
 
       const now = ctx.currentTime;
-      const chord = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+      const chord = [523.25, 659.25, 783.99, 1046.5];
       chord.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1202,13 +1433,13 @@
       const heading = document.getElementById('catalogHeading');
 
       if (view === 'accounts') {
-        btnAcc.className = 'gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer';
-        btnAZ.className = 'gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer';
+        btnAcc.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 cursor-pointer whitespace-nowrap';
+        btnAZ.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap';
         heading.textContent = 'Game Accounts Catalog';
         document.getElementById('sortSelect').value = 'featured';
       } else {
-        btnAZ.className = 'gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 cursor-pointer';
-        btnAcc.className = 'gv-sheen px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer';
+        btnAZ.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 cursor-pointer whitespace-nowrap';
+        btnAcc.className = 'gv-sheen px-2.5 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition text-slate-300 hover:text-white border border-transparent hover:border-white/15 cursor-pointer whitespace-nowrap';
         heading.textContent = 'A To Z Games Directory';
         document.getElementById('sortSelect').value = 'az';
       }
@@ -1258,8 +1489,8 @@
     function renderCatalog() {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const sortMode = document.getElementById('sortSelect').value;
+      const admin = isAdminUser();
 
-      // Filter strictly excluding Rockstar & Ubisoft + matching A-Z & search
       let list = games.filter(g => !isBannedTitle(g.title) && !isBannedTitle(g.description));
 
       if (activeLetter !== 'ALL') {
@@ -1299,11 +1530,11 @@
         return `
           <article
             class="gv-card gv-sheen rounded-2xl overflow-hidden flex flex-col justify-between group"
-            onmouseenter="handleCardHoverEnter(this, '${game.id}')"
+            onmouseenter="handleCardHoverEnter(this, '${escapeAttr(game.id)}')"
             onmouseleave="handleCardHoverLeave(this)"
           >
             <!-- 16:9 Media Container with Hover Highlight Clip + Fallback Image Zoom -->
-            <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openDetailById('${game.id}')">
+            <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openDetailById('${escapeAttr(game.id)}')">
               <img
                 src="${escapeHtml(thumb)}"
                 alt="${escapeHtml(game.title)}"
@@ -1343,9 +1574,16 @@
             <!-- Card Body -->
             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div class="space-y-1.5">
-                <h3 onclick="openDetailById('${game.id}')" class="font-display text-lg font-bold text-white leading-tight uppercase group-hover:text-emerald-300 transition cursor-pointer line-clamp-1">
-                  ${escapeHtml(game.title)}
-                </h3>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 onclick="openDetailById('${escapeAttr(game.id)}')" class="font-display text-lg font-bold text-white leading-tight uppercase group-hover:text-emerald-300 transition cursor-pointer line-clamp-1">
+                    ${escapeHtml(game.title)}
+                  </h3>
+                  ${admin ? `
+                    <button onclick="deleteListing('${escapeAttr(game.id)}')" title="Admin Delete Listing" class="px-1.5 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/35 text-[10px] font-bold text-rose-300 shrink-0 cursor-pointer">
+                      Del
+                    </button>
+                  ` : ''}
+                </div>
                 <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
                   ${escapeHtml(game.description)}
                 </p>
@@ -1361,10 +1599,10 @@
                 </div>
 
                 <div class="flex items-center gap-1.5">
-                  <button onclick="openDetailById('${game.id}')" class="gv-sheen px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-200 cursor-pointer">
+                  <button onclick="openDetailById('${escapeAttr(game.id)}')" class="gv-sheen px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-200 cursor-pointer">
                     Preview
                   </button>
-                  <button onclick="openCheckoutById('${game.id}')" class="gv-sheen px-3.5 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
+                  <button onclick="openCheckoutById('${escapeAttr(game.id)}')" class="gv-sheen px-3.5 py-2 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-xs cursor-pointer">
                     Buy
                   </button>
                 </div>
@@ -1375,8 +1613,7 @@
       }).join('');
     }
 
-    // Punchy highlight clip player: jumps straight to action slice (~5s loop) & cleanly resets on leave
-    function handleCardHoverEnter(cardEl, gameId) {
+    function handleCardHoverEnter(cardEl) {
       const video = cardEl.querySelector('.card-clip');
       const poster = cardEl.querySelector('.card-poster');
       const indicator = cardEl.querySelector('.clip-indicator');
@@ -1541,7 +1778,7 @@
       });
 
       const guideMap = {
-        binance: 'Open Binance App → Withdraw / On-Chain Send → Select USDT/USDC on Polygon or BEP20 → Send exact $2.99 to the address above (0% GameVault_PC fee).',
+        binance: 'Open Binance App → Withdraw / On-Chain Send → Select USDT/USDC on Polygon or BEP20 → Send exact $2.99 to the address above (0% GameVault_PCc fee).',
         trust: 'Open Trust Wallet → Select Polygon / Ethereum / BNB Smart Chain → Tap Send → Paste address above & confirm exact $2.99.',
         polygon: 'Use MetaMask or any Polygon / EVM wallet → Network: Polygon PoS (low gas) → Send $2.99 USDC/USDT/POL to the address above.'
       };
@@ -1562,7 +1799,6 @@
       setTimeout(() => { lbl.textContent = 'Copy Address'; }, 2000);
     }
 
-    // Self-contained deterministic SVG QR matrix for the wallet address (zero external requests)
     function renderWalletQrSvg() {
       const size = 21;
       let seed = 0;
@@ -1604,17 +1840,14 @@
       if (!currentCheckoutGame) return;
       const tx = document.getElementById('checkoutTxInput').value.trim() || 'Pending TX Verification';
 
-      // Trigger distinct NEW ORDER Web Audio sound!
       playNewOrderSound();
 
-      // Add Order Notification
       addNotification(
         'order',
         `New Order: ${currentCheckoutGame.title} ($2.99)`,
         `Rail: ${selectedRail.toUpperCase()} • 0% Commission • 2-Day Hold active (${tx})`
       );
 
-      // Push Order Confirmation into Eldorado Black Messages from GameVault_PC
       pushChatMessage(
         'seller',
         `ORDER CONFIRMED: "${currentCheckoutGame.title}" ($2.99 flat, $0.00 commission via ${selectedRail.toUpperCase()}). Your 2-Day Hold & Testing Window starts now! Reply here anytime if you need help or want a game change.`
@@ -1626,9 +1859,13 @@
     }
 
     // =========================================================================
-    // LISTING CREATOR (3 Images + Clip + Title + Description + Fixed $2.99)
+    // STRICT ADMIN-ONLY LISTING CREATOR & DELETION
     // =========================================================================
     function openCreatorModal() {
+      if (!isAdminUser()) {
+        showToast('Admin access required to create listings.');
+        return;
+      }
       uploadedMediaDraft = { img1: '', img2: '', img3: '', clip: '' };
       document.getElementById('creatorErrorBox').classList.add('hidden');
       document.getElementById('clipUploadStatus').textContent = 'If empty, hover smoothly animates your images.';
@@ -1661,14 +1898,19 @@
       reader.readAsDataURL(file);
     }
 
-    function submitListingForm(e) {
+    async function submitListingForm(e) {
       e.preventDefault();
+      if (!isAdminUser()) {
+        showToast('Unauthorized: Admin Google account required.');
+        closeModal('creatorModal');
+        return;
+      }
+
       const title = document.getElementById('createTitle').value.trim();
       const desc = document.getElementById('createDesc').value.trim();
       const tag = document.getElementById('createTag').value.trim() || 'STEAM PC';
       const errBox = document.getElementById('creatorErrorBox');
 
-      // Block Rockstar & Ubisoft titles
       if (isBannedTitle(title) || isBannedTitle(desc)) {
         errBox.textContent = 'Policy Guard: Rockstar Games (GTA, Red Dead, etc.) and Ubisoft (Assassin’s Creed, Far Cry, etc.) titles are strictly excluded.';
         errBox.classList.remove('hidden');
@@ -1680,8 +1922,9 @@
       const img3 = uploadedMediaDraft.img3 || document.getElementById('createImg3').value.trim() || 'https://images.pexels.com/photos/9072258/pexels-photo-9072258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200';
       const clipUrl = uploadedMediaDraft.clip || document.getElementById('createClipUrl').value.trim();
 
+      const newId = 'gv-' + Date.now();
       const newGame = {
-        id: 'custom-' + Date.now(),
+        id: newId,
         title,
         tag: tag.toUpperCase(),
         description: desc,
@@ -1694,6 +1937,15 @@
 
       games.unshift(newGame);
       saveToStorage(STORAGE_KEYS.listings, games);
+
+      if (firestoreActive && db) {
+        try {
+          await setDoc(doc(db, 'listings', newId), newGame);
+        } catch (fsErr) {
+          console.warn('Firestore write fallback to localStorage:', fsErr);
+        }
+      }
+
       activeLetter = 'ALL';
       renderAZButtons();
       renderCatalog();
@@ -1706,6 +1958,27 @@
       addNotification('message', 'New Listing Published', `${newGame.title} listed at $2.99 flat (0% commission).`);
       playNewMessageSound();
       showToast(`Published "${newGame.title}" at $2.99!`);
+    }
+
+    async function deleteListing(id) {
+      if (!isAdminUser()) {
+        showToast('Only the verified Admin can delete listings.');
+        return;
+      }
+      games = games.filter(g => g.id !== id);
+      saveToStorage(STORAGE_KEYS.listings, games);
+
+      if (firestoreActive && db) {
+        try {
+          await deleteDoc(doc(db, 'listings', id));
+        } catch (fsErr) {
+          console.warn('Firestore delete fallback to localStorage:', fsErr);
+        }
+      }
+
+      renderAZButtons();
+      renderCatalog();
+      showToast('Listing removed.');
     }
 
     // =========================================================================
@@ -1727,12 +2000,15 @@
     }
 
     function setChatSenderRole(role) {
+      if (role === 'seller' && !isAdminUser()) {
+        role = 'buyer';
+      }
       chatSenderRole = role;
       const buyerBtn = document.getElementById('roleBuyerBtn');
       const sellerBtn = document.getElementById('roleSellerBtn');
       if (role === 'buyer') {
         buyerBtn.className = 'px-2 py-0.5 rounded bg-white/15 text-white font-semibold cursor-pointer';
-        sellerBtn.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer';
+        sellerBtn.className = sellerBtn.className.replace('bg-emerald-500/20 text-emerald-300 border border-emerald-400/30', 'text-slate-400 hover:text-emerald-300');
       } else {
         sellerBtn.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold flex items-center gap-1 cursor-pointer';
         buyerBtn.className = 'px-2 py-0.5 rounded text-slate-400 hover:text-white font-semibold cursor-pointer';
@@ -1744,13 +2020,13 @@
       container.innerHTML = messages.map(m => {
         const isSeller = m.sender === 'seller';
         if (isSeller) {
-          // Outgoing / Storefront messages display "GameVault_PC" + small Steam logo badge
+          // Outgoing / Seller messages display "GameVault_PCc" + small Steam logo badge
           return `
             <div class="flex flex-col items-end space-y-1">
               <div class="flex items-center gap-1.5 px-1">
                 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#10141c] border border-emerald-400/35 text-[10px] font-bold text-emerald-300">
                   <svg class="w-2.5 h-2.5 text-sky-400"><use href="#steam-logo"/></svg>
-                  GameVault_PC
+                  GameVault_PCc
                 </span>
                 <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
               </div>
@@ -1804,7 +2080,7 @@
           const reply = buildSmartSellerReply(text);
           pushChatMessage('seller', reply);
           playNewMessageSound();
-          addNotification('message', 'New Message from GameVault_PC', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
+          addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
         }, 700);
       }
     }
@@ -1820,10 +2096,9 @@
       if (lower.includes('pay') || lower.includes('binance') || lower.includes('polygon') || lower.includes('trust') || lower.includes('wallet')) {
         return `Send $2.99 via Binance, Trust Wallet, or Polygon/EVM to ${WALLET_ADDRESS}. Click "Buy" on any game card for the 1-click copy & QR guide!`;
       }
-      return 'Thanks for messaging GameVault_PC! All Steam PC games are $2.99 flat with 0% commission and a 2-Day Hold testing window. Which game are you looking to grab today?';
+      return 'Thanks for messaging GameVault_PCc! All Steam PC games are $2.99 flat with 0% commission and a 2-Day Hold testing window. Which game are you looking to grab today?';
     }
 
-    // Notification Bell
     function toggleNotifications() {
       document.getElementById('notifDropdown').classList.toggle('hidden');
       renderNotifications();
@@ -1857,7 +2132,7 @@
 
       const list = document.getElementById('notifList');
       list.innerHTML = notifications.map(n => `
-        <div onclick="handleNotifClick('${n.id}')" class="p-3 hover:bg-white/5 cursor-pointer flex items-start gap-2.5 ${n.read ? 'opacity-65' : 'bg-emerald-500/[0.04]'}">
+        <div onclick="handleNotifClick('${escapeAttr(n.id)}')" class="p-3 hover:bg-white/5 cursor-pointer flex items-start gap-2.5 ${n.read ? 'opacity-65' : 'bg-emerald-500/[0.04]'}">
           <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${n.type === 'order' ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2">
@@ -1899,7 +2174,7 @@
       document.getElementById('toastText').textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function escapeHtml(str) {
@@ -1915,13 +2190,49 @@
       return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
-    // Close notification dropdown when clicking outside
     document.addEventListener('click', (e) => {
       const dd = document.getElementById('notifDropdown');
       const btn = document.getElementById('notifBellBtn');
       if (!dd.classList.contains('hidden') && !dd.contains(e.target) && !btn.contains(e.target)) {
         dd.classList.add('hidden');
       }
+    });
+
+    // Expose functions to global window for inline HTML handlers inside ES module
+    Object.assign(window, {
+      handleGoogleSignIn,
+      handleGoogleSignOut,
+      switchCatalogView,
+      selectAZLetter,
+      resetAZFilter,
+      renderCatalog,
+      handleCardHoverEnter,
+      handleCardHoverLeave,
+      openDetailById,
+      setDetailStageImage,
+      setDetailStageVideo,
+      openCheckoutById,
+      openWalletGuideModal,
+      selectPaymentRail,
+      copyWalletAddress,
+      confirmOrder,
+      openCreatorModal,
+      updateCreatorPreview,
+      handleMediaUpload,
+      submitListingForm,
+      deleteListing,
+      toggleSound,
+      playNewMessageSound,
+      playNewOrderSound,
+      toggleNotifications,
+      markAllNotificationsRead,
+      handleNotifClick,
+      toggleChatDrawer,
+      setChatSenderRole,
+      sendQuickChatPrompt,
+      handleChatSubmit,
+      openModal,
+      closeModal
     });
 
     // =========================================================================
@@ -1932,6 +2243,7 @@
     renderCatalog();
     renderNotifications();
     renderMessages();
+    initFirebaseAndSync();
   </script>
 </body>
 </html>
