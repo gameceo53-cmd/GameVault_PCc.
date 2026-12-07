@@ -863,9 +863,28 @@
     // FIREBASE v10+ MODULAR CDN CONFIG & STRICT ADMIN-ONLY POSTING
     // =========================================================================
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      getDocs,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
+    // =========================================================================
+    // PASTE YOUR FIREBASE PROJECT CONFIG BELOW TO ENABLE LIVE GOOGLE SIGN-IN
+    // =========================================================================
     const ADMIN_EMAIL = "gameceo53@gmail.com";
 
     const firebaseConfig = {
@@ -877,17 +896,22 @@
       appId: "YOUR_APP_ID"
     };
 
-    const isFirebaseConfigured = Boolean(
-      firebaseConfig.apiKey &&
-      !firebaseConfig.apiKey.includes('YOUR_FIREBASE') &&
-      firebaseConfig.projectId &&
-      !firebaseConfig.projectId.includes('YOUR_PROJECT_ID')
-    );
+    function hasValidFirebaseConfig(cfg) {
+      if (!cfg) return false;
+      const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'];
+      return requiredKeys.every((key) => {
+        const val = String(cfg[key] || '').trim();
+        return Boolean(val) && !val.includes('YOUR_');
+      });
+    }
+
+    const isFirebaseConfigured = hasValidFirebaseConfig(firebaseConfig);
 
     let firebaseApp = null;
     let auth = null;
     let db = null;
     let firestoreActive = false;
+    let firebaseInitFailed = false;
     let currentUser = null;
 
     // =========================================================================
@@ -1264,15 +1288,25 @@
       try {
         firebaseApp = initializeApp(firebaseConfig);
         auth = getAuth(firebaseApp);
+        firebaseInitFailed = false;
 
+        // Handle redirect sign-in result if popup fallback was used
+        getRedirectResult(auth).catch((err) => {
+          console.warn('Redirect sign-in note:', err);
+        });
+
+        let initialAuthCheck = true;
         onAuthStateChanged(auth, (user) => {
+          const prevEmail = currentUser?.email || null;
           currentUser = user || null;
           updateAuthUI();
-          if (user) {
+
+          if (user && (!initialAuthCheck || user.email !== prevEmail)) {
             showToast(isAdminUser()
               ? `Admin signed in: ${user.email}`
               : `Signed in as ${user.email}`);
           }
+          initialAuthCheck = false;
         });
 
         // Optional Firestore sync with silent fallback to localStorage if Firestore isn't enabled
@@ -1322,21 +1356,40 @@
           firestoreActive = false;
         }
       } catch (err) {
-        console.warn('Auth init:', err);
+        console.warn('Firebase initialization failed:', err);
+        firebaseInitFailed = true;
+        auth = null;
       }
       updateAuthUI();
     }
 
     async function handleGoogleSignIn() {
-      if (!isFirebaseConfigured || !auth) {
+      if (!isFirebaseConfigured || firebaseInitFailed || !auth) {
         showToast('Google Sign-In is currently unavailable. Please contact Live Chat support.');
         return;
       }
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+
       try {
-        const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
       } catch (err) {
-        showToast('Sign-In cancelled or unavailable: ' + (err?.message || 'Try again'));
+        const code = err?.code || '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redirErr) {
+            showToast('Sign-In failed: ' + (redirErr?.message || 'Try again'));
+            return;
+          }
+        }
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          showToast('Google Sign-In window closed.');
+          return;
+        }
+        showToast('Sign-In failed: ' + (err?.message || 'Check authorized domain in Firebase Console'));
       }
     }
 
