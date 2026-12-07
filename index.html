@@ -2331,18 +2331,19 @@
       playNewMessageSound();
 
       // Targeted auto-replies only when a buyer asks about price, wallet/payment, 0% commission, or 2-day hold
-      if (chatSenderRole === 'buyer') {
-        const reply = buildSmartSellerReply(text);
-        if (reply) {
-          setTimeout(async () => {
-            await pushChatMessage('seller', reply);
-            playNewMessageSound();
-            if (!chatFirestoreActive) {
-              addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
-            }
-          }, 650);
-        }
+    // Targeted auto-replies only when a buyer asks about price, wallet/payment, 0% commission, or 2-day hold
+    if (chatSenderRole === 'buyer' && text.trim().length > 3) {
+      const reply = buildSmartSellerReply(text);
+      if (reply) {
+        setTimeout(async () => {
+          await pushChatMessage('seller', reply);
+          playNewMessageSound();
+          if (!chatFirestoreActive) {
+            addNotification('message', 'New Message from GameVault_PCc', reply.slice(0, 80) + (reply.length > 80 ? '...' : ''));
+          }
+        }, 650);
       }
+    }
     }
 
     function buildSmartSellerReply(q) {
